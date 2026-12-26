@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const { Builder, By, until } = require("selenium-webdriver");
 const assert = require("assert");
 const chrome = require("selenium-webdriver/chrome");
@@ -148,5 +147,4 @@ describe("Add user belajarbareng", function () {
             true
         );
     });
->>>>>>> 79f62d56d15be73fb20904996522f3afa9170e65
 });
