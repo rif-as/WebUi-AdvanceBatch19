@@ -5,7 +5,6 @@ const chrome = require("selenium-webdriver/chrome");
 describe("Login Test", function () {
     beforeEach(async function (){
         const options = new chrome.Options();
-        //options.addArguments("--headless");
         options.addArguments("--disable-features=PasswordLeakDetection");
 
         options.setUserPreferences({
@@ -19,14 +18,14 @@ describe("Login Test", function () {
             .setChromeOptions(options)
             .build();
     });
-/*
+
     afterEach(async function (){
         await driver.manage().deleteAllCookies();
         if (driver){
             await driver.quit();
         };
     });
-*/
+
     it("Succes Login", async function () { 
         await driver.get("https://belajar-bareng.onrender.com/");
 
@@ -53,7 +52,7 @@ describe("Login Test", function () {
         await username.sendKeys("belajarbareng");
         await password.sendKeys("admin123");
         await signIn.click();
-        await driver.sleep(1000);
+        await driver.sleep(2000);
 
         let userAdded = await driver.wait(
             until.elementLocated(
@@ -77,7 +76,7 @@ describe("Login Test", function () {
         await username.sendKeys("admin123");
         await password.sendKeys("belajarbareng");
         await signIn.click();
-        await driver.sleep(1000);
+        await driver.sleep(2000);
 
         let userAdded = await driver.wait(
             until.elementLocated(
@@ -101,7 +100,7 @@ describe("Login Test", function () {
         await username.sendKeys("admin123");
         await password.sendKeys("admin123");
         await signIn.click();
-        await driver.sleep(1000);
+        await driver.sleep(2000);
 
         let userAdded = await driver.wait(
             until.elementLocated(
@@ -116,7 +115,7 @@ describe("Login Test", function () {
         );
     });
 
-    it.only("Empty Username & Password", async function () { 
+    it("Empty Username & Password", async function () { 
         await driver.get("https://belajar-bareng.onrender.com/");
         let hint = await driver.findElement(By.xpath("//*[@class='hint-toggle']"));
 
