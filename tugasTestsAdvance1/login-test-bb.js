@@ -3,7 +3,7 @@ const assert = require("assert");
 const chrome = require("selenium-webdriver/chrome");
 
 describe("Login Test", function () {
-    beforeEach(async function (){
+    before(async function (){
         const options = new chrome.Options();
         options.addArguments("--disable-features=PasswordLeakDetection");
 
@@ -17,18 +17,23 @@ describe("Login Test", function () {
             .forBrowser("chrome")
             .setChromeOptions(options)
             .build();
+    })
+    
+    beforeEach(async function (){
+        await driver.get("https://belajar-bareng.onrender.com/");
     });
 
     afterEach(async function (){
         await driver.manage().deleteAllCookies();
+    })
+
+    after(async function (){
         if (driver){
             await driver.quit();
         };
     });
 
     it("Succes Login", async function () { 
-        await driver.get("https://belajar-bareng.onrender.com/");
-
         let username = await driver.findElement({id : "username"});
         let password = await driver.findElement({id : "password"});
         let signIn = await driver.findElement({id : "sign-in-submit"});
@@ -43,8 +48,6 @@ describe("Login Test", function () {
     });
 
     it("Login with wrong Password", async function () { 
-        await driver.get("https://belajar-bareng.onrender.com/");
-
         let username = await driver.findElement({id : "username"});
         let password = await driver.findElement({id : "password"});
         let signIn = await driver.findElement({id : "sign-in-submit"});
@@ -68,7 +71,6 @@ describe("Login Test", function () {
     });
 
     it("Login with wrong Username", async function () { 
-        await driver.get("https://belajar-bareng.onrender.com/");
         let username = await driver.findElement({id : "username"});
         let password = await driver.findElement({id : "password"});
         let signIn = await driver.findElement({id : "sign-in-submit"});
@@ -92,7 +94,6 @@ describe("Login Test", function () {
     });
 
     it("Login with wrong Username & Password", async function () { 
-        await driver.get("https://belajar-bareng.onrender.com/");
         let username = await driver.findElement({id : "username"});
         let password = await driver.findElement({id : "password"});
         let signIn = await driver.findElement({id : "sign-in-submit"});
@@ -116,7 +117,6 @@ describe("Login Test", function () {
     });
 
     it("Empty Username & Password", async function () { 
-        await driver.get("https://belajar-bareng.onrender.com/");
         let hint = await driver.findElement(By.xpath("//*[@class='hint-toggle']"));
 
         await hint.click();
