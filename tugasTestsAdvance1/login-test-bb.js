@@ -64,7 +64,7 @@ describe("Add user belajarbareng", function () {
             until.elementLocated(
                 By.xpath("//*[@id='success-added']")
             ),
-            10000
+            1000
         )
     
         assert.strictEqual(
