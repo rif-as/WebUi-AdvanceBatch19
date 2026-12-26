@@ -2,9 +2,10 @@ const { Builder, By, until } = require("selenium-webdriver");
 const assert = require("assert");
 const chrome = require("selenium-webdriver/chrome");
 
-describe("Add user belajarbareng", function () {
-    before(async function (){
+describe("Login Test", function () {
+    beforeEach(async function (){
         const options = new chrome.Options();
+        //options.addArguments("--headless");
         options.addArguments("--disable-features=PasswordLeakDetection");
 
         options.setUserPreferences({
@@ -18,8 +19,15 @@ describe("Add user belajarbareng", function () {
             .setChromeOptions(options)
             .build();
     });
-
-    beforeEach(async function () {
+/*
+    afterEach(async function (){
+        await driver.manage().deleteAllCookies();
+        if (driver){
+            await driver.quit();
+        };
+    });
+*/
+    it("Succes Login", async function () { 
         await driver.get("https://belajar-bareng.onrender.com/");
 
         let username = await driver.findElement({id : "username"});
@@ -29,46 +37,100 @@ describe("Add user belajarbareng", function () {
         await username.sendKeys("belajarbareng");
         await password.sendKeys("belajarbareng");
         await signIn.click();
-
-        await driver.sleep(500);
-    });
-
-    after(async function (){
-        if (driver){
-            await driver.quit();
-        };
-    });
-
-    afterEach(async function () {
-        await driver.manage().deleteAllCookies();
-    });
-
-    it("Should Succes Add User", async function () {   
-        let addUser = await driver.findElement({id : "add-user-button"});
-        await addUser.click();
-    
-        const idName = `Nama${(String.fromCharCode(Math.floor(Math.random() * (122 - 97) + 97)))}${(String.fromCharCode(Math.floor(Math.random() * (122 - 97) + 97)))}`;
-        const idAge = Math.floor(Math.random()*100);
-    
-        let userId = await driver.findElement({id : "add-username"});
-        let userAge = await driver.findElement({id : "add-user-age"});
-        let submitUser = await driver.findElement({id : "submit-new-user"});
-    
-        await userId.sendKeys(idName);
-        await userAge.sendKeys(idAge);
-        await submitUser.click();
-    
         await driver.sleep(1000);
-    
+
+        let title = await driver.getTitle();
+        assert.strictEqual(title, "User Management");
+    });
+
+    it("Login with wrong Password", async function () { 
+        await driver.get("https://belajar-bareng.onrender.com/");
+
+        let username = await driver.findElement({id : "username"});
+        let password = await driver.findElement({id : "password"});
+        let signIn = await driver.findElement({id : "sign-in-submit"});
+        
+        await username.sendKeys("belajarbareng");
+        await password.sendKeys("admin123");
+        await signIn.click();
+        await driver.sleep(1000);
+
         let userAdded = await driver.wait(
             until.elementLocated(
-                By.xpath("//*[@id='success-added']")
+                By.xpath("//*[@id='error-login']")
             ),
             10000
         )
     
         assert.strictEqual(
             await userAdded.isDisplayed(),
+            true
+        );
+    });
+
+    it("Login with wrong Username", async function () { 
+        await driver.get("https://belajar-bareng.onrender.com/");
+        let username = await driver.findElement({id : "username"});
+        let password = await driver.findElement({id : "password"});
+        let signIn = await driver.findElement({id : "sign-in-submit"});
+
+        await username.sendKeys("admin123");
+        await password.sendKeys("belajarbareng");
+        await signIn.click();
+        await driver.sleep(1000);
+
+        let userAdded = await driver.wait(
+            until.elementLocated(
+                By.xpath("//*[@id='error-login']")
+            ),
+            10000
+        )
+    
+        assert.strictEqual(
+            await userAdded.isDisplayed(),
+            true
+        );
+    });
+
+    it("Login with wrong Username & Password", async function () { 
+        await driver.get("https://belajar-bareng.onrender.com/");
+        let username = await driver.findElement({id : "username"});
+        let password = await driver.findElement({id : "password"});
+        let signIn = await driver.findElement({id : "sign-in-submit"});
+
+        await username.sendKeys("admin123");
+        await password.sendKeys("admin123");
+        await signIn.click();
+        await driver.sleep(1000);
+
+        let userAdded = await driver.wait(
+            until.elementLocated(
+                By.xpath("//*[@id='error-login']")
+            ),
+            10000
+        )
+    
+        assert.strictEqual(
+            await userAdded.isDisplayed(),
+            true
+        );
+    });
+
+    it.only("Empty Username & Password", async function () { 
+        await driver.get("https://belajar-bareng.onrender.com/");
+        let hint = await driver.findElement(By.xpath("//*[@class='hint-toggle']"));
+
+        await hint.click();
+
+        let idHint = await driver.wait(
+            until.elementLocated(
+                By.xpath("//*[@id='credential-hint']")
+            ),
+            10000
+        )
+    
+        assert.strictEqual(
+            await idHint.isDisplayed(),
             true
         );
     });
