@@ -42,7 +42,7 @@ describe("Login to CURA Healthcare", function () {
                     until.elementLocated(
                         By.xpath("//*[@id='combo_facility']")
                     ),
-                    10000
+                    1000
                 )
             
         assert.strictEqual(
